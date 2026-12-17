@@ -152,11 +152,18 @@ export function apply(ctx) {
   function Fields({ config, onChange, disabled = false }) {
     const value = normalized(config);
     const [options, setOptions] = React.useState(() => pickerOptions(value.selection));
-    React.useEffect(() => {
-      let live = true;
-      void refreshModels().then(() => { if (live) setOptions(pickerOptions(value.selection)); });
-      return () => { live = false; };
-    }, [value.selection]);
+    const [refreshing, setRefreshing] = React.useState(false);
+    const [refreshNote, setRefreshNote] = React.useState("");
+    const refresh = async () => {
+      setRefreshing(true);
+      await refreshModels();
+      setOptions(pickerOptions(value.selection));
+      setRefreshing(false);
+      setRefreshNote(discovered.models.length
+        ? `${discovered.models.length} model(s) loaded from your account.`
+        : "No models loaded yet. Run the connection test below and sign in first.");
+    };
+    React.useEffect(() => { void refresh(); }, [value.selection]);
     const field = (label, control, hint) => h("label", { style: { display: "grid", gap: "var(--space-1)" } },
       h("span", null, label), control, hint ? h("small", null, hint) : null);
     return h("div", { style: { display: "grid", gap: "var(--space-3)" } },
@@ -165,6 +172,10 @@ export function apply(ctx) {
         onChange: (event) => onChange({ ...value, selection: event.target.value }),
       }, ...options.map((option) => h("option", { key: option.value || "default", value: option.value }, option.label))),
       "The list comes from Perplexity's models_list for your signed-in account, so it shows only models your plan allows. Create one Buzz agent per model to compare them side by side."),
+      h("div", null,
+        h("button", { type: "button", disabled: disabled || refreshing, onClick: refresh },
+          refreshing ? "Loading models..." : "Refresh model list"),
+        refreshNote ? h("small", null, ` ${refreshNote}`) : null),
       field("Effort (model selections only)", h("select", {
         value: value.effort, disabled: disabled || !value.selection.startsWith("model:"),
         onChange: (event) => onChange({ ...value, effort: event.target.value }),
