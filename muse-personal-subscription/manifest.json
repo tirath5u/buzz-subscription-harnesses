@@ -1,0 +1,35 @@
+{
+  "id": "community.muse-personal-subscription",
+  "name": "Muse Personal Agent (Unofficial)",
+  "apiVersion": 1,
+  "description": "Use a muse.ai personal agent in Buzz through the independent muse-cli bridge.",
+  "discovery": {
+    "category": "agents",
+    "tags": [
+      "Windows",
+      "Muse",
+      "subscription",
+      "personal-agent",
+      "unofficial"
+    ]
+  },
+  "host": {
+    "processes": [
+      {
+        "id": "muse",
+        "program": "powershell.exe",
+        "args": [
+          "-NoLogo",
+          "-NoProfile",
+          "-NonInteractive",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-Command",
+          "$ErrorActionPreference='Stop';[Console]::InputEncoding=[Text.UTF8Encoding]::new($false);[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false);$OutputEncoding=[Text.UTF8Encoding]::new($false);$env:PYTHONIOENCODING='utf-8';$env:PYTHONUTF8='1';$p=[Console]::In.ReadToEnd();$py=Join-Path $env:APPDATA 'uv\\tools\\muse-cli\\Scripts\\python.exe';if($env:BUZZ_MUSE_TEST -eq '1' -and $env:MUSE_CLI_PYTHON){$py=$env:MUSE_CLI_PYTHON};if(!(Test-Path -LiteralPath $py)){[Console]::Error.WriteLine('BUZZ_MUSE_CLI_NOT_FOUND: run uv tool install muse-cli');exit 127};$f=[IO.Path]::GetTempFileName();",
+          "$b='aW1wb3J0IGpzb24sc3lzCmZyb20gbXVzZV9jbGkgaW1wb3J0IF9fdmVyc2lvbl9fCmZyb20gbXVzZV9jbGkuY2xpIGltcG9ydCBtYWluCnA9anNvbi5sb2FkKG9wZW4oc3lzLmFyZ3ZbMV0sZW5jb2Rpbmc9InV0Zi04IikpO2M9cC5nZXQoImNvbW1hbmQiKQppZiBjPT0iZGlhZ25vc2UiOnByaW50KGpzb24uZHVtcHMoeyJmb3VuZCI6VHJ1ZSwicHl0aG9uIjpzeXMuZXhlY3V0YWJsZSwidmVyc2lvbiI6X192ZXJzaW9uX199LGVuc3VyZV9hc2NpaT1GYWxzZSkpO3JhaXNlIFN5c3RlbUV4aXQKYXJncz1bIm11c2UtY2xpIixjXQppZiBjPT';",
+          "$b+='0ic2Vzc2lvbi1zdGFydCIgYW5kIHAuZ2V0KCJ0aXRsZSIpOmFyZ3MgKz0gWyItLXRpdGxlIixzdHIocFsidGl0bGUiXSldCmVsaWYgYz09InNlbmQiOgogYXJncyArPSBbc3RyKHAuZ2V0KCJ0ZXh0IiwiIikpXQogaWYgcC5nZXQoInRocmVhZCIpOmFyZ3MgKz0gWyItLXRocmVhZCIsc3RyKHBbInRocmVhZCJdKV0KIGFyZ3MgKz0gWyItLXdhaXQiLHN0cihpbnQocC5nZXQoIndhaXQiLDE4MCkpKV0KZWxpZiBjIT0ic3RhdHVzIjpyYWlzZSBTeXN0ZW1FeGl0KCJ1bnN1cHBvcnRlZCBjb21tYW5kIikKc3lzLmFyZ3Y9YXJnczttYWluKCkK';$c=[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($b));$h=[IO.Path]::ChangeExtension([IO.Path]::GetTempFileName(),'.py');try{[IO.File]::WriteAllText($f,$p,[Text.UTF8Encoding]::new($false));[IO.File]::WriteAllText($h,$c,[Text.UTF8Encoding]::new($false));& $py $h $f;exit $LASTEXITCODE}finally{Remove-Item -LiteralPath $f,$h -Force -ErrorAction SilentlyContinue}"
+        ]
+      }
+    ]
+  }
+}
