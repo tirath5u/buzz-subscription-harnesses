@@ -16,6 +16,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 // 1. Embedded runner matches runner.mjs
 const manifest = JSON.parse(readFileSync(join(here, "manifest.json"), "utf8"));
 const args = manifest.host.processes[0].args;
+assert.ok(args.length <= 16, `host process argv has ${args.length} entries, Buzz allows at most 16`);
 const b64 = args
   .map((arg) => arg.match(/\$b\+?='([A-Za-z0-9+/=]+)'/)?.[1] || "")
   .join("");

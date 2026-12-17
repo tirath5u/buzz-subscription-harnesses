@@ -5,7 +5,8 @@
 // No API key, no cookies: authentication is Perplexity's official OAuth flow
 // for the Computer MCP server, completed by the user in their browser.
 import { spawn } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 
 const MCP_URL = "https://www.perplexity.ai/rest/computer/mcp";
 
@@ -33,7 +34,8 @@ const overrideCommand = process.env.BUZZ_PERPLEXITY_MCP_COMMAND;
 const overrideArgs = process.env.BUZZ_PERPLEXITY_MCP_ARGS_JSON
   ? JSON.parse(process.env.BUZZ_PERPLEXITY_MCP_ARGS_JSON)
   : null;
-const childCommand = overrideCommand || (process.platform === "win32" ? "npx.cmd" : "npx");
+const siblingNpx = join(dirname(process.execPath), process.platform === "win32" ? "npx.cmd" : "npx");
+const childCommand = overrideCommand || (existsSync(siblingNpx) ? siblingNpx : (process.platform === "win32" ? "npx.cmd" : "npx"));
 const childArgs = overrideArgs || [
   "-y",
   "mcp-remote@latest",

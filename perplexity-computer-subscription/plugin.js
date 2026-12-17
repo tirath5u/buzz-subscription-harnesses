@@ -80,7 +80,7 @@ export function apply(ctx) {
     const result = await captureProcess(input);
     const data = lastJson(result.stdout) ?? {};
     if (result.code !== 0 || data.ok === false) {
-      throw new Error(String(data.error || result.stderr || `Perplexity bridge exited with code ${result.code}`).trim());
+      throw new Error(String([data.error, data.stderr, result.stderr].filter(Boolean).join("\n") || `Perplexity bridge exited with code ${result.code}`).trim());
     }
     return data;
   }
@@ -343,7 +343,7 @@ export function apply(ctx) {
           }, { onProcess(value) { process = value; } });
           const data = lastJson(result.stdout) ?? {};
           if (result.code !== 0 || data.ok === false) {
-            throw new Error(String(data.error || result.stderr || `Perplexity bridge exited with code ${result.code}`).trim());
+            throw new Error(String([data.error, data.stderr, result.stderr].filter(Boolean).join("\n") || `Perplexity bridge exited with code ${result.code}`).trim());
           }
           return data;
         })();
