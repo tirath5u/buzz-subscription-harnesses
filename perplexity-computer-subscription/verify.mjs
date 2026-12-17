@@ -116,7 +116,7 @@ assert.equal(sentData.threadId, "t-1");
 console.log("ok 3 - send passes model+effort, survives a timeout event, polls read_thread, returns the answer");
 
 // 3. Plugin registration and a full turn with a mock host
-const { apply } = await import(join(here, "plugin.js"));
+const { apply } = await import(new URL("./plugin.js", import.meta.url));
 let registered;
 const replies = [];
 const envelopes = [];
