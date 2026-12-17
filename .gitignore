@@ -15,6 +15,7 @@ tmp/
 .launcher-injection-marker
 .antigravity-launcher-injection-marker
 .cursor-launcher-injection-marker
+.muse-launcher-injection-marker
 buzz-claude-launcher-*
 buzz-antigravity-launcher-*
 buzz-cursor-launcher-*
@@ -32,3 +33,5 @@ buzz-cursor-launcher-*
 .DS_Store
 Thumbs.db
 node_modules/
+__pycache__/
+*.pyc

@@ -82,3 +82,12 @@ Short decision records: the context, what I decided, why, and what it cost. Newe
 - **Decision:** Build the model picker from `cursor-agent models` when the plugin starts and when settings open, with a built-in list as fallback.
 - **Why:** New models appear in Buzz without a plugin release.
 - **Trade-off:** Depends on the CLI's text output format; if it changes, the picker falls back to the built-in list until the parser is updated.
+
+---
+
+### D10: Isolate Muse behind an unofficial `muse-cli` bridge with explicit cookie-export approval
+
+- **Context:** Meta's Muse Windows desktop app (`Facebook.Muse`) exposes `hatch://` but no documented general-purpose CLI or public personal-agent API. The independent MIT-licensed [`muse-cli`](https://github.com/nikships/muse-cli) project talks to Muse's internal gateway using exported browser cookies and invokes npm's `agent-browser` shim on Windows.
+- **Decision:** Keep the Muse integration opt-in and separate from the official vendor CLIs (`Claude Code`, `Cursor Agent`): resolve `uv`'s installed `muse-cli` Python via `%APPDATA%\uv\tools\muse-cli\Scripts\python.exe`, ship `windows-auth-export.py` so `agent-browser.cmd` resolves cleanly on Windows, gate browser-cookie export behind interactive `setup-windows.ps1` confirmation (`EXPORT`), and disable Buzz MCP tools and attachments (`tools: false`) on the bridge.
+- **Why:** Anyone with a Muse account can adopt the plugin on Windows without risking automatic cookie scraping, silent tool failures, or changes to the official vendor-CLI plugins.
+- **Trade-off:** Unofficial/internal protocol may break when Muse or `muse-cli` updates, native Muse desktop logins cannot be reused directly, and Muse cannot call Buzz MCP tools through this bridge.
